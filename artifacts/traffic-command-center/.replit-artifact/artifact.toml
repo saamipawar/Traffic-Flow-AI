@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Traffic Command Center"
+description = "An AI-assisted traffic prediction and smart traffic management dashboard for monitoring camera feeds, understanding congestion, forecasting near-term traffic, and recommending signal timing actions."
+version = "1.0.0"
+id = "artifacts/traffic-command-center"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21392
+
+[services.development]
+run = "pnpm --filter @workspace/traffic-command-center run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/traffic-command-center", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/traffic-command-center/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21392"
+BASE_PATH = "/"
